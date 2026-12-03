@@ -1,21 +1,26 @@
 name: Build Muse iOS 15 WebView IPA
 
+
 on:
   workflow_dispatch:
+
 
 permissions:
   contents: read
 
+
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-13
     timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+
       - name: Build unsigned IPA
         run: bash muse/build-ipa.sh
+
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
@@ -24,3 +29,4 @@ jobs:
           path: build/muse/Muse-ios15-unsigned.ipa
           if-no-files-found: error
           retention-days: 30
+
