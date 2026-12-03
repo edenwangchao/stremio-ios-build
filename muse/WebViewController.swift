@@ -50,8 +50,12 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     alert.addAction(UIAlertAction(title: "确认清理", style: .destructive) { [weak self] _ in
       guard let self else { return }
       let store = self.webView.configuration.websiteDataStore
-      store.removeData(ofTypes: WKWebsiteDataStore.allWebsiteDataTypes()) {
-        DispatchQueue.main.async { self.webView.reload() }
+      Task { @MainActor in
+        try? await store.removeData(
+          ofTypes: WKWebsiteDataStore.allWebsiteDataTypes(),
+          modifiedSince: Date.distantPast
+        )
+        self.webView.reload()
       }
     })
     present(alert, animated: true)
